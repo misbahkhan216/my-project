@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Projects - EcoGuardians</title>
+   <link rel="stylesheet" href="assets/css/projects.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-icon">🌊</div>
+                <span>EcoGuardians</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="projects.html">Our projects</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="page-hero">
+        <h1>Our Conservation Projects</h1>
+        <p>Explore our active conservation initiatives around the world. Each project represents our commitment to protecting biodiversity and creating sustainable solutions for our planet.</p>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="filter-section">
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-category="all">All Projects</button>
+            <button class="filter-btn" data-category="wildlife">Wildlife Protection</button>
+            <button class="filter-btn" data-category="marine">Marine Conservation</button>
+            <button class="filter-btn" data-category="forest">Forest Conservation</button>
+            <button class="filter-btn" data-category="community">Community Engagement</button>
+            <button class="filter-btn" data-category="research">Research</button>
+        </div>
+    </section>
+
+    <!-- Projects Grid -->
+    <section class="projects-container">
+        <div class="projects-grid" id="projectsGrid"></div>
+    </section>
+
+    <!-- Modal -->
+    <div class="modal" id="projectModal">
+        <div class="modal-content">
+            <div class="modal-header" id="modalIcon">
+                <button class="modal-close" id="closeModal">×</button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter-section">
+        <div class="newsletter-container">
+            <h2>📧 Stay Updated</h2>
+            <p>Subscribe to our newsletter for the latest conservation news and updates</p>
+            
+            <form id="newsletterForm" class="newsletter-form-wrapper">
+                <input 
+                    type="email" 
+                    id="newsletter-email" 
+                    name="email" 
+                    placeholder="Enter your email address" 
+                    required
+                >
+                <button type="submit" class="newsletter-btn">Subscribe</button>
+            </form>
+            
+            <div id="newsletterMessage" class="newsletter-message"></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About Us</h3>
+                <p>We are dedicated to protecting and restoring biodiversity across the globe through conservation, research, and community engagement.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook">📘</a>
+                    <a href="#" aria-label="Twitter">🐦</a>
+                    <a href="#" aria-label="Instagram">📷</a>
+                    <a href="#" aria-label="LinkedIn">💼</a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="projects.html">Our Projects</a>
+                <a href="contact.html">Contact</a>
+            </div>
+
+            <div class="footer-section">
+                <h3>Get Involved</h3>
+                <a href="volunteer.html">Volunteer</a>
+                <a href="donate.html">Donate</a>
+                
+            </div>
+
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <p>📍 123 Ocean View Drive<br>Conservation City, CC 12345</p>
+                <p>📧 info@biodiversityngo.org</p>
+                <p>📞 +1 (555) 123-4567</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 Environmental Biodiversity NGO. All rights reserved.</p>
+        </div>
+    </footer>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

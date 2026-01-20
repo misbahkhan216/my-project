@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donate - EcoGuardians</title>
+    <style>
+        /* Reuse Home Page Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #1e293b;
+            background-color: #f8fafc;
+        }
+
+        /* Navigation (Same as Home) */
+        nav {
+            background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 100%);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        /* Donation Section Layout */
+        .donate-wrapper {
+            margin-top: 100px;
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        /* Left Side: Impact Info */
+        .impact-info h1 {
+            font-size: 3rem;
+            color: #0c4a6e;
+            margin-bottom: 1.5rem;
+        }
+
+        .impact-info p {
+            font-size: 1.1rem;
+            color: #475569;
+            margin-bottom: 2rem;
+        }
+
+        .impact-tier {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            border-left: 5px solid #0ea5e9;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .impact-tier strong {
+            color: #0369a1;
+            display: block;
+            font-size: 1.2rem;
+        }
+
+        /* Right Side: Donation Form */
+        .donation-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e2e8f0;
+        }
+
+        .form-step { display: none; }
+        .form-step.active { display: block; }
+
+        .amount-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .amount-btn {
+            padding: 1rem;
+            border: 2px solid #e2e8f0;
+            background: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+
+        .amount-btn:hover, .amount-btn.selected {
+            border-color: #0ea5e9;
+            background: #f0f9ff;
+            color: #0369a1;
+        }
+
+        .custom-amount {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(14, 165, 233, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(14, 165, 233, 0.6);
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #334155;
+        }
+
+        input[type="text"], input[type="email"] {
+            width: 100%;
+            padding: 0.8rem;
+            margin-bottom: 1rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+        }
+
+        .success-message {
+            text-align: center;
+            display: none;
+        }
+
+        .success-icon {
+            font-size: 4rem;
+            color: #10b981;
+            margin-bottom: 1rem;
+        }
+
+        /* Footer (Same as Home) */
+        footer {
+            background: #082f49;
+            color: white;
+            padding: 3rem 2rem 1rem;
+            margin-top: 4rem;
+        }
+
+        @media (max-width: 968px) {
+            .donate-wrapper { grid-template-columns: 1fr; }
+            .impact-info { order: 2; }
+            .donation-card { order: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">🌊</div>
+                <span>EcoGuardians</span>
+            </a>
+        </div>
+    </nav>
+
+    <div class="donate-wrapper">
+        <div class="impact-info">
+            <h1>Every Drop Counts</h1>
+            <p>Your contribution directly funds the front lines of conservation. 90% of every dollar goes straight to our field programs.</p>
+            
+            <div class="impact-tier">
+                <strong>$25 - Seedling Guardian</strong>
+                <p>Plants 10 native trees in deforested areas of the Amazon.</p>
+            </div>
+            
+            <div class="impact-tier">
+                <strong>$100 - Marine Protector</strong>
+                <p>Funds the restoration of 5 square meters of coral reef.</p>
+            </div>
+            
+            <div class="impact-tier">
+                <strong>$500 - Wildlife Ranger</strong>
+                <p>Equips one anti-poaching ranger with essential gear for a month.</p>
+            </div>
+        </div>
+
+        <div class="donation-card">
+            <div id="step1" class="form-step active">
+                <h3>Choose an amount</h3>
+                <div class="amount-grid">
+                    <button class="amount-btn" onclick="selectAmount(25, this)">$25</button>
+                    <button class="amount-btn" onclick="selectAmount(50, this)">$50</button>
+                    <button class="amount-btn selected" onclick="selectAmount(100, this)">$100</button>
+                </div>
+                <label>Custom Amount ($)</label>
+                <input type="number" id="customAmt" class="custom-amount" placeholder="Enter other amount">
+                <button class="btn btn-primary" onclick="nextStep(2)">Continue to Payment</button>
+            </div>
+
+            <div id="step2" class="form-step">
+                <h3>Your Details</h3>
+                <label>Full Name</label>
+                <input type="text" placeholder="John Doe">
+                <label>Email Address</label>
+                <input type="email" placeholder="john@example.com">
+                <label>Card Details (Simulated)</label>
+                <input type="text" placeholder="0000 0000 0000 0000">
+                <div style="display: flex; gap: 1rem;">
+                    <button class="btn" style="background: #e2e8f0;" onclick="nextStep(1)">Back</button>
+                    <button class="btn btn-primary" onclick="processPayment()">Complete Donation</button>
+                </div>
+            </div>
+
+            <div id="success" class="success-message">
+                <div class="success-icon">🌿</div>
+                <h2>Thank You!</h2>
+                <p>Your donation of $<span id="finalAmt">0</span> has been received. A receipt has been sent to your email.</p>
+                <a href="index.html" class="btn btn-primary" style="margin-top: 1.5rem; display: inline-block; text-decoration: none;">Return Home</a>
+            </div>
+        </div>
+    </div>
+
+    
+    <style>
+        /* Newsletter Section Styles - Add this to your CSS */
+        .newsletter-section {
+            background: linear-gradient(135deg, #0066cc 0%, #00a8cc 100%);
+            padding: 60px 20px;
+            margin-top: 80px;
+        }
+
+        .newsletter-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            color: white;
+        }
+
+        .newsletter-container h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .newsletter-container p {
+            font-size: 1.2rem;
+            margin-bottom: 35px;
+            opacity: 0.95;
+        }
+
+        .newsletter-form-wrapper {
+            display: flex;
+            gap: 15px;
+            max-width: 600px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        #newsletter-email {
+            flex: 1;
+            min-width: 250px;
+            padding: 18px 25px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50px;
+            font-size: 1.1rem;
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        #newsletter-email::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        #newsletter-email:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.25);
+            border-color: rgba(255, 255, 255, 0.6);
+        }
+
+        .newsletter-btn {
+            padding: 18px 45px;
+            background: white;
+            color: #0066cc;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .newsletter-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .newsletter-btn:active {
+            transform: translateY(0);
+        }
+
+        .newsletter-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .newsletter-message {
+            margin-top: 20px;
+            padding: 15px 25px;
+            border-radius: 12px;
+            font-size: 1rem;
+            display: none;
+        }
+
+        .newsletter-message.success {
+            background: rgba(76, 175, 80, 0.9);
+            color: white;
+            display: block;
+        }
+
+        .newsletter-message.error {
+            background: rgba(244, 67, 54, 0.9);
+            color: white;
+            display: block;
+        }
+
+        /* Footer Styles */
+        .footer {
+            background: #1a1a2e;
+            color: white;
+            padding: 50px 20px 30px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            color: #00cccc;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 2;
+            text-decoration: none;
+            display: block;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: #00cccc;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 204, 204, 0.2);
+            border-radius: 50%;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: #00cccc;
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        @media (max-width: 768px) {
+            .newsletter-container h2 {
+                font-size: 2rem;
+            }
+
+            .newsletter-form-wrapper {
+                flex-direction: column;
+            }
+
+            #newsletter-email {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- COPY THIS ENTIRE SECTION AND ADD IT TO THE BOTTOM OF YOUR PAGES (before </body>) -->
+    
+    <!-- Newsletter Section -->
+    <section class="newsletter-section">
+        <div class="newsletter-container">
+            <h2>📧 Stay Updated</h2>
+            <p>Subscribe to our newsletter for the latest conservation news and updates</p>
+            
+            <form id="newsletterForm" class="newsletter-form-wrapper">
+                <input 
+                    type="email" 
+                    id="newsletter-email" 
+                    name="email" 
+                    placeholder="Enter your email address" 
+                    required
+                >
+                <button type="submit" class="newsletter-btn">Subscribe</button>
+            </form>
+            
+            <div id="newsletterMessage" class="newsletter-message"></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About Us</h3>
+                <p>We are dedicated to protecting and restoring biodiversity across the globe through conservation, research, and community engagement.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook">📘</a>
+                    <a href="#" aria-label="Twitter">🐦</a>
+                    <a href="#" aria-label="Instagram">📷</a>
+                    <a href="#" aria-label="LinkedIn">💼</a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="projects.html">Our Projects</a>
+                <a href="blog.html">Blog</a>
+                <a href="contact.html">Contact</a>
+            </div>
+
+            <div class="footer-section">
+                <h3>Get Involved</h3>
+                <a href="volunteer.html">Volunteer</a>
+                <a href="donate.html">Donate</a>
+                <a href="events.html">Events</a>
+                <a href="careers.html">Careers</a>
+            </div>
+
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <p>📍 123 Ocean View Drive<br>Conservation City, CC 12345</p>
+                <p>📧 info@biodiversityngo.org</p>
+                <p>📞 +1 (555) 123-4567</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 Environmental Biodiversity NGO. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Newsletter Subscription Functionality
+        const newsletterForm = document.getElementById('newsletterForm');
+        const newsletterMessage = document.getElementById('newsletterMessage');
+
+        if (newsletterForm) {
+            newsletterForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                const email = document.getElementById('newsletter-email').value;
+                
+                // Email validation
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email)) {
+                    showNewsletterMessage('Please enter a valid email address', 'error');
+                    return;
+                }
+                
+                const submitBtn = newsletterForm.querySelector('button[type="submit"]');
+                const originalText = submitBtn.textContent;
+                submitBtn.textContent = 'Subscribing...';
+                submitBtn.disabled = true;
+                
+                try {
+                    // FOR TESTING: Log data to console
+                    console.log('Newsletter Subscription:', { email, timestamp: new Date().toISOString() });
+                    
+                    // When backend is ready, uncomment this:
+                    /*
+                    const response = await fetch('/api/newsletter/subscribe', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({ email })
+                    });
+                    
+                    if (!response.ok) {
+                        throw new Error('Subscription failed');
+                    }
+                    */
+                    
+                    // Simulate success for now
+                    await new Promise(resolve => setTimeout(resolve, 1000));
+                    
+                    showNewsletterMessage('✓ Successfully subscribed! Check your email for confirmation.', 'success');
+                    newsletterForm.reset();
+                    
+                } catch (error) {
+                    console.error('Newsletter subscription error:', error);
+                    showNewsletterMessage('Subscription failed. Please try again later.', 'error');
+                } finally {
+                    submitBtn.textContent = originalText;
+                    submitBtn.disabled = false;
+                }
+            });
+        }
+
+        function showNewsletterMessage(message, type) {
+            newsletterMessage.textContent = message;
+            newsletterMessage.className = 'newsletter-message ' + type;
+            
+            setTimeout(() => {
+                newsletterMessage.className = 'newsletter-message';
+            }, 5000);
+        }
+    </script>
+
+    <script>
+        let selectedAmount = 100;
+
+        function selectAmount(amt, btn) {
+            selectedAmount = amt;
+            document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            document.getElementById('customAmt').value = '';
+        }
+
+        function nextStep(step) {
+            document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active'));
+            document.getElementById('step' + step).classList.add('active');
+            
+            let custom = document.getElementById('customAmt').value;
+            if(custom) selectedAmount = custom;
+        }
+
+        function processPayment() {
+            document.getElementById('step2').classList.remove('active');
+            document.getElementById('success').style.display = 'block';
+            document.getElementById('finalAmt').innerText = selectedAmount;
+        }
+    </script>
+</body>
+</html>
